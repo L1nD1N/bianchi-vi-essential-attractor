@@ -1,0 +1,34 @@
+{
+  "Bianchi51.HHW.vacuum_attractor": {
+    "project_nodes": 1456,
+    "audit_roots": 131
+  },
+  "Bianchi51.essential_attractor": {
+    "project_nodes": 1376,
+    "audit_roots": 109
+  },
+  "Bianchi51.least_attractor": {
+    "project_nodes": 1386,
+    "audit_roots": 116
+  },
+  "Bianchi51.unavoidable": {
+    "project_nodes": 1365,
+    "audit_roots": 103
+  },
+  "Bianchi51.exact_family": {
+    "project_nodes": 1375,
+    "audit_roots": 109
+  },
+  "Bianchi51.typical_equations": {
+    "project_nodes": 1357,
+    "audit_roots": 100
+  },
+  "Bianchi51.Cao.nonisolated_contact": {
+    "project_nodes": 1401,
+    "audit_roots": 117
+  },
+  "Bianchi51.HHW.full_family_can_exceed": {
+    "project_nodes": 125,
+    "audit_roots": 19
+  }
+}

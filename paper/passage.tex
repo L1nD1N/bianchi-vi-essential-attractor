@@ -1,0 +1,87 @@
+\section{Recovering actual transitions}\label{pas}
+We now return to the differential equations. For a fixed wall $i$ let $\mathcal W_i$ consist of the constrained states with $r\ge0$, $a=0$ and all amplitudes other than $i$ zero. Thus $\mathcal W_i=\K\cup\Tr_i$. Its shear projection is the closed ellipse $Q\le3$.
+
+\subsection{Finite comparison}
+We specify which comparison results from \cite{Prior} are used. We use the scale estimates in \texttt{Bianchi32/FlightBase.lean} and \texttt{Propagate.lean}. The observation scale is $T_j\to\infty$ and a cut is $l_j=\sqrt{T_j}$, ignoring finitely many indices. Initial convergence means $W/T_j\to Y$, $(x,z)\to\shear P$ and all logarithms at least $l_j$. The latter condition is automatic in the interior.
+\begin{enumerate}
+\item Along a fixed regular finite path from $(Y,P)$ to an interior $(Y',P')$, the state after elapsed time $(h(Y')-h(Y))T_j$ has limits $Y',\shear P'$. The height difference is positive. This is the finite comparison theorem \texttt{Flight.propagate} with \texttt{enter}, \texttt{pass} and \texttt{finish}.
+\item From an interior pair with regular incident direction $P$ and a simple hit at time $s_*>0$ and wall $i$, one can reach the entry cut $W_i=l_j$ after time $s_*T_j+o(T_j)$, with position limit $Y+s_*P$ and shear limit $\shear P$. When $P^+$ is also regular, a further signed time $\tau_j=o(T_j)$ gives the same position limit and shear limit $\shear P^+$. These are the entry and passage assertions of \texttt{Flight.enter} and \texttt{Flight.pass}.
+\end{enumerate}
+These inputs refer to the polynomial system, with $T_j^k e^{-l_j}\to0$ for every fixed integer $k\ge0$. They apply to sequences of initial states. No estimate uniform over paths of unbounded length is invoked.
+
+\begin{lemma}[Resolution of the last passage]\label{chord}
+Suppose $K$ is closed, \eqref{trap} holds, an initial pair is realized from $D_0\subseteq D$, and a fixed regular finite path leads to an interior pair with direction $P$ and a simple next hit at $i$. Assume also $P^+$ is regular. Then the shear projection of $K\cap\mathcal W_i$ contains the open segment between $\shear P$ and $\shear P^+$.
+\end{lemma}
+\begin{proof}
+Use the two comparison statements in succession. All entry times are eventually greater than $N$. Put time zero at entry for the rest of this proof. Throughout $|t|\le|\tau_j|$ the other two logarithms stay above $l_j$ for large $j$. Indeed they start at positive multiples of $T_j$ up to $o(T_j)$, and their derivatives are bounded. This follows from
+\[
+ m'=x+2z-2\rho,\qquad v'=2+2x-2e^{-2v},\qquad u'=2-z-2\rho-v'.
+\]
+For $v'$ differentiate $\log\cosh y$ using $y'=2\tanh y-4c$. The identities $r=e^{-m}$, $b^2+a^2=e^{-2u}$, $|n|=|c|e^{-v}\le e^{-v}$ and $a=e^{-u-v}$ bound each inactive amplitude and $a$ by $e^{-l_j}$.
+
+For $i=r,b,n$ respectively take the normal and transverse quantities
+\[
+\begin{array}{c|ccc}
+ i&r&b&n\\ \hline
+ N_i & x+2z & -2x-z & 2+2x\\[2pt]
+ T_i & x & z & (z-2)/(x+4).
+\end{array}
+\]
+Since $|x|\le2$, no pole occurs. On the indicated intervals
+\begin{equation}\label{normal}
+                  N_i'\ge-O(e^{-2l_j}),\qquad |T_i'|=O(e^{-2l_j}).
+\end{equation}
+In the normal derivatives the leading terms are $12r^2$, $12b^2$ and $4(x+4)n^2$, respectively. All remaining terms are quadratic in the suppressed variables with bounded coefficients. For the last transverse estimate the leading field is $2n^2(x+4,z-2)$, which annihilates the ratio.
+
+The limits of $N_i$ at zero and $\tau_j$ are $P_i<0$ and $P_i^+>0$. If $\tau_j\le0$ along a subsequence, integration of the lower bound in \eqref{normal} gives $N_i(\tau_j)\le N_i(0)+o(1)$ there. Thus $\tau_j>0$ eventually. Fix $0<\lambda<1$. By continuity some $t_j'\in[0,\tau_j]$ has normal value $(1-\lambda)P_i+\lambda P_i^+$. The transverse coordinate changes by $o(1)$, since $|\tau_j|e^{-2l_j}\to0$.
+
+Take a convergent subsequence of the corresponding physical states. Its limit lies in $K\cap\mathcal W_i$ by \eqref{trap} and the inactive bounds. The endpoint shears share the same $T_i$ by \eqref{normal}. Each level of $T_i$ is a straight line in the ellipse, and $N_i$ is affine and nonconstant on the line through the two distinct endpoints. The limiting shear is therefore exactly $(1-\lambda)\shear P+\lambda\shear P^+$.
+\end{proof}
+
+\subsection{Access to all incoming chords}
+For a wall $i$ and any incoming height-one null direction $P$, call the conclusion of Lemma~\ref{chord} the chord property. The possible shears of $K\cap\mathcal W_i$ form a compact set. The map $P\mapsto P^+$ is continuous on incoming directions. The normalizing height is one at the frame walls and $1+P_n/3\ge1/3$ at the curvature wall. For each fixed $\lambda\in(0,1)$ the required membership is thus a relatively closed condition on the incoming directions. Taking their intersection shows that the chord property is relatively closed.
+
+\begin{lemma}\label{access}
+Under the hypotheses of Proposition~\ref{sat}, the chord property holds at each wall for every incoming direction.
+\end{lemma}
+\begin{proof}
+Suppose it fails for some $i$. Failure persists in a relatively open set of incoming directions, so the chord property fails for some $U(p_0)$ with $p_0$ nonquadratic. Here we used the density of these directions, including at the omitted projective pole. Denote $U(p_0)$ by $P_0$. An interior position with a simple hit at time one is given by $Y_i=-(P_0)_i$ and $Y_j=1+|(P_0)_j|$ for $j\ne i$.
+
+Decompose $Y$ along $P_0$ as in Lemma~\ref{centers}. A simple hit persists under small perturbations, since its time is $-Y_i/(P_0)_i$ and all the remaining inequalities are strict. Approximate the backward angle by a direction $U(r_0)$ with $r_0$ rational, keeping both coefficients positive and fixed. Rescaling the position by a positive constant changes the hit time by that factor. We thus get an interior position
+\[
+                        P(r_0)+sP(p_0),\qquad s>0,
+\]
+with a simple hit at $i$ in direction $U(p_0)$ and failure of the chord property. For this fixed $s$ all three conditions persist in an open neighborhood $\mathcal O$ of $(r_0,p_0)$.
+
+Apply Lemma~\ref{aim} to the family \eqref{real} with $\epsilon$ from \eqref{times}--\eqref{end}. The resulting $p\in E$ and $g$ give a regular finite path by Lemma~\ref{path}. Its initial pair is realized. Its final position is a positive multiple of $P(gq)+sP(gp)$, its final direction is $U(gp)$, and the next hit is simple. The direction after that hit is $U_{j_i g}(p)$ and is regular by Lemma~\ref{slice}. Lemma~\ref{chord} now contradicts failure at $(gq,gp)\in\mathcal O$.
+
+The order of choices matters. Only one matrix and one finite path are used for each contradiction. Their size may depend on the neighborhood. Once chosen, both stay fixed while taking the realizing sequence to infinity.
+\end{proof}
+
+\subsection{The whole shear ellipse}
+\begin{proof}[Completion of Proposition~\ref{sat}]
+Fix $i$ and $(x,z)$ with $Q(x,z)<3$. For $Y=V(x,z)$ put $G=\Gr YY>0$.
+In wall order the three normals are
+\[
+           e_r=(2,-1,0),\qquad e_b=(-1,2,-2),\qquad e_n=(0,-2,2).
+\]
+They satisfy $\Gr{Y}{e_i}=-Y_i/6$, $\Gr{e_i}{e_i}=-1/3$ and $J_iY=Y-Y_i e_i$. With $c_i=Y_i$ set
+\[
+        t=\frac{c_i+\sqrt{c_i^2+12G}}2,\qquad s=t-c_i .
+\]
+Both are positive. Then $A_-=Y-te_i$ is null, $(A_-)_i<0$, and $A_+=J_iA_-=Y+se_i$. The incoming height $h_-=h(A_-)$ is positive because $h(e_i)\le0$, and the reflected height $h_+=h(A_+)$ is positive by the reflection formula. Now
+\[
+ Y=\frac{s h_-}{s+t}\frac{A_-}{h_-}+
+   \frac{t h_+}{s+t}\frac{A_+}{h_+}.
+\]
+The two coefficients are strictly positive and sum to one by applying $h$. Lemma~\ref{access} therefore puts $(x,z)$ in the shear projection of $K\cap\mathcal W_i$.
+
+On each wall \eqref{constraint} determines the magnitude of the one remaining amplitude. Its sign is fixed on the $r$ wall. On the other two walls $F$ exchanges the two possible signs and preserves $K$. Thus all states of each $\Tr_i$ lie in $K$. For any point of $\K$ approximate its shear by strict radial contractions, choosing the nonnegative $r$ amplitude from \eqref{constraint}. Closedness gives $\K\subseteq K$ as well.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{chords.pdf}
+\caption{Shear chords in the $(x,z)$ plane. The boundary in each panel is $Q(x,z)=3$. The transverse coordinate is constant along each chord. The curvature lines pass through $(-4,2)$ outside the ellipse. The diagram shows the limiting geometry, with no numerical orbit data.}
+\label{fig:chords}
+\end{figure}

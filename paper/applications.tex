@@ -1,0 +1,60 @@
+\section{Source formulations and consequences}\label{crosswalk}
+
+\subsection{The vacuum form of HHW (5.6)}
+Use the six HHW entries
+\[
+  (u,v,w,c,n,\alpha)=(\Sigma_+,\Sigma_-,\Sigma_2,\Sigma_\times,N_-,A)_{\rm HHW}
+\]
+in this subsection only. The symbol $\Sigma_2$ in this list is an off-diagonal quantity. The vacuum constraints and diagnostic in \cite[(2.1)--(2.2), (2.8)--(2.11), \S5]{HHW} are
+\begin{align*}
+ \Omega&=1-u^2-v^2-w^2-c^2-n^2-4\alpha^2=0,\\
+ g&=(u+\sqrt3\,v)\alpha-cn=0,\qquad
+ \Delta=(nw)^2+(wc)^2+(cn)^2 .
+\end{align*}
+Use the dictionary in \cite[footnote 12]{LU} composed with the independent $R_1$ sign symmetry to align the two nonnegative sectors. The resulting linear isomorphism is
+\begin{equation}\label{dict}
+       \mathcal L(u,v,w,c,n,\alpha)=(u+\sqrt3\,v,-2u,w,-c,n,2\alpha).
+\end{equation}
+In particular the sign restriction $w\ge0$ becomes $r\ge0$. The inverse has $u=-z/2$, $v=(x+z/2)/\sqrt3$, $w=r$, $c=-b$, $\alpha=a/2$. Substitution gives the two constraint residuals in our coordinates as $-3\Omega,2g$. For the HHW field in \cite[(2.8)]{HHW} with $q=2(u^2+v^2+w^2+c^2)$, its image under $\mathcal L$ is the negative of \eqref{flow} on the vacuum surface. Equivalently, if $y$ is an HHW vacuum solution then $t\mapsto\mathcal L y(-t)$ solves \eqref{flow}, and conversely. This accounts for the opposite time conventions.
+
+\begin{corollary}\label{hhw}
+For HHW vacuum data with $\alpha>0,\ w\ge0$, using the four-volume class transported by \eqref{dict}, the essential set of limits as HHW time tends to $-\infty$ is
+\[
+    \mathcal S_{N_-}\cup\mathcal S_{\Sigma_\times}\cup
+    \mathcal S_{\Sigma_2}\cup\mathcal K_{\rm HHW}.
+\]
+\end{corollary}
+\begin{proof}
+The individual sets of \cite[(5.6)]{HHW} in the displayed order map to $\Tr_n,\Tr_b,\Tr_r,\K$. Indeed the union is cut out on the sector of the vacuum constraint surface with $w\ge0$ by $\alpha=0,\ \Delta=0$. The solution correspondence preserves past cluster points, and the linear homeomorphism preserves closures and maps full families bijectively to full families. Apply Theorem~\ref{main}.
+\end{proof}
+
+HHW include non-tilted matter. Their vacuum boundary has lower dimension than the full matter data. Corollary~\ref{hhw} does not give a five-dimensional full-measure conclusion. Also, the vanishing of $\Omega$ and $\Delta$ alone does not force $\alpha=0$ at every equilibrium. The Robinson--Trautman equilibrium \cite[\S3.5]{HHW} in our order is
+\[
+      (0,\,2/3,\,\sqrt{5/27},\,0,\,0,\,\sqrt{2/3}) .
+\]
+It satisfies \eqref{constraint}, the field vanishes, and in HHW variables $\Omega=\Delta=0$ with $\alpha=1/\sqrt6$. Thus an arbitrary full family may contain additional past limits. The upper bound used here controls $a$ separately almost everywhere. Even that upper bound cannot replace the lower-bound argument.
+
+\subsection{A question on the 18-cycle}
+Cao \cite[Theorem C and end of \S11]{Cao} asks whether any interior orbit has non-isolated contact at a particular point $K_0$ in the Kasner part of its past limit set. In his coordinates $(P,H,X_c,Y_c,\nu,A_c)$ the constraints are
+\[
+ (P+H)A_c-X_c\nu=0,\qquad P^2+H^2/3+X_c^2+Y_c^2+\nu^2+4A_c^2=1 .
+\]
+Here $X_c,Y_c$ denote the two amplitudes called $x,y$ there. The change to \eqref{flow} is
+\[
+       (x,z,r,b,n,a)=(P+H,-2P,-Y_c,-X_c,\nu,2A_c).
+\]
+On the constraint surface Cao's $R$ equals $2(\nu^2+4A_c^2)=2\rho$. Substituting the inverse linear change into \eqref{flow} gives \cite[(2.2)]{Cao} with the same time direction. The interior condition is $Y_c A_c\ne0$. Let $\mathcal K_c$ denote the Kasner ellipse with all four amplitudes zero. In the notation of \cite[(2.8), (3.7)]{Cao}, set
+\[
+ u_0=\frac{15+\sqrt{285}}{10},\qquad
+ K_0=\left(\frac{u_0^2-2u_0-2}{2(1+u_0+u_0^2)},
+           \frac{-3u_0(u_0+2)}{2(1+u_0+u_0^2)},0,0,0,0\right).
+\]
+
+\begin{corollary}\label{contact}
+There exists a complete orbit in the interior of \cite[(2.1)--(2.2)]{Cao} for which $K_0$ belongs to the past limit set and is non-isolated in its intersection with $\mathcal K_c$.
+\end{corollary}
+\begin{proof}
+Choose one datum in $M^\circ$ satisfying \eqref{pair}. Its entire orbit has $r,a>0$, so the transformed solution has $Y_c<0$ and $A_c>0$ at all times. Its past limit set contains the whole Kasner ellipse, since $F$ fixes $\K$ pointwise. Substitution gives $P^2+H^2/3=1$ at $K_0$. Every neighborhood of that point contains another point of the same ellipse. All these points are limits of the same solution.
+\end{proof}
+
+In fact the whole-circle conclusion holds for almost every datum in our chart. The existence assertion here makes no assumption of confinement to a cycle or of successive visits following a prescribed word. It uses no theorem about the cycle's own stable set.

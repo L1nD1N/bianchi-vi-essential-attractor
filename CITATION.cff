@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the research manuscript and the formal proof together. See CONTRIBUTORS.md for AI roles."
+title: "The essential past attractor of exceptional vacuum Bianchi VI(-1/9)"
+authors:
+  - name: "L1nD1N"
+  - name: "OpenAI Codex (AI co-author)"
+abstract: >-
+  For expanding vacuum Bianchi VI(-1/9), the smallest closed invariant set
+  containing almost all past limit sets equals the Kasner circle and all
+  single transitions. For almost every solution the same equality holds
+  after adjoining the image under simultaneous reversal of R3 and N-minus.
+keywords:
+  - Bianchi cosmology
+  - dynamical systems
+  - measure theory
+  - cosmological billiards
+  - Lean 4
+license:
+  - MIT
+  - CC-BY-4.0

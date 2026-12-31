@@ -1,0 +1,23 @@
+Bianchi51.HHW.vacuum_attractor : Bianchi51.HHW.essentialHHW = Bianchi51.HHW.target
+Bianchi51.essential_attractor : Bianchi51.essential = singles
+Bianchi51.least_attractor : IsLeast {K | IsClosed K ∧ Bianchi51.Invariant K ∧ Bianchi51.Captures K} singles
+Bianchi51.typical_equations :
+  ∀ᵐ (x : Vec),
+    x ∈ luData →
+      (∃! g, g 0 = stateOf x ∧ LUOrbit g) ∧
+        ∀ (g : ℝ → State), g 0 = stateOf x → LUOrbit g → omegaSet g ∪ Bianchi51.flip '' omegaSet g = singles
+Bianchi51.kasner_contact :
+  ∀ᵐ (y : Vec),
+    y ∈ luData →
+      ∀ (g : ℝ → State),
+        g 0 = stateOf y →
+          LUOrbit g →
+            kasnerCircle ∪ frameR1 ⊆ omegaSet g ∧
+              ∀ p ∈ kasnerCircle, ∀ U ∈ 𝓝 p, ∃ q ∈ U, q ≠ p ∧ q ∈ kasnerCircle ∧ q ∈ omegaSet g
+Bianchi51.HHW.equilibrium_scope :
+  Bianchi51.HHW.rt ∈ Bianchi51.HHW.initialSector ∧
+    0 < Bianchi51.HHW.rt 2 ∧
+      Bianchi51.HHW.delta Bianchi51.HHW.rt = 0 ∧
+        (Bianchi51.HHW.Solution fun x => Bianchi51.HHW.rt) ∧ Bianchi51.HHW.rt ∉ Bianchi51.HHW.target
+Bianchi51.Cao.nonisolated_contact :
+  ∃ f, Solution f ∧ (∀ (s : ℝ), f s ∈ interiorData) ∧ K0 ∈ alpha f ∩ K ∧ ∀ U ∈ 𝓝 K0, ∃ p ∈ U, p ≠ K0 ∧ p ∈ alpha f ∩ K

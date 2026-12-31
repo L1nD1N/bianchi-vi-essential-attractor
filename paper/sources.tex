@@ -1,0 +1,67 @@
+\section{Formal verification and scope}
+The accompanying Lean library proves the following statements over the original real-valued equations. Names in the right column are relative to the namespace \texttt{Bianchi51}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Declaration\\\hline
+Common tail argument on uniform sources & \texttt{saturation}\\
+Individual solutions and uniqueness & \texttt{typical\_equations}\\
+Unavoidability and attainment & \texttt{unavoidable}, \texttt{exact\_family}\\
+Intersection and least closed invariant set & \texttt{essential\_attractor}, \texttt{least\_attractor}\\
+Minimality among arbitrary sets & \texttt{least\_capture}\\
+HHW time and coordinates & \texttt{HHW.vacuum\_attractor}\\
+Equilibrium scope check & \texttt{HHW.equilibrium\_scope}\\
+Individual Kasner coverage & \texttt{kasner\_contact}\\
+Contact in Cao's coordinates & \texttt{Cao.nonisolated\_contact}\\\hline
+\end{tabular}
+\end{center}
+
+The proof includes the upper inclusion, occupation estimates and finite flight comparison from the pinned sources of \cite{Prior}. In particular the input lemmas in Sections~\ref{sampling} and \ref{pas} are checked dependencies. The assembly in \texttt{Main.lean} supplies the saturation argument to the measure reduction. The formal proof of Corollary~\ref{contact} defines the equations and point directly and imports no proof from \cite{Cao}. The audit directory restates the principal results with expanded quantifiers. Comparing these definitions to published notation is a mathematical reading task distinct from proof checking.
+
+The result concerns the normalized vacuum flow. It neither settles the positive-density fluid problem nor establishes an analogue for general spatially inhomogeneous solutions. In particular it implies no general strong cosmic censorship theorem.
+
+\smallskip\noindent\textbf{Contributions.}
+L1nD1N directed the project. OpenAI Codex (AI co-author) developed the proof, coordinated parallel derivations, produced the Lean formalization and prepared the manuscript. Claude and Gemini supplied critical readings of the argument. These contributions do not constitute external peer review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{11}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{Buchner}
+J. Buchner. The 18-cycle in Bianchi $\mathrm{VI}^*_{-1/9}$: combined linear local passage and numerical simulation. \pre{2503.02684}, 2025.
+
+\bibitem{Cao}
+J. Cao. \emph{Kasner isolation and cycle selection in exceptional vacuum Bianchi cosmology}. Paper III, 31 December 2026.
+\href{https://github.com/cjx18234230606-sys/Bianchi18/blob/0a01d4e1b4381e9023e0f40bd09f7226636dba8e/Bianchi18-III.pdf}{Bianchi18, revision 0a01d4e1b438}, pp.~2--3, 6, 33.
+
+\bibitem{DHN}
+T. Damour, M. Henneaux and H. Nicolai. Cosmological billiards. \pre{hep-th/0212256}, 2002.
+
+\bibitem{DL}
+T. Damour and O. M. Lecian. Statistical properties of cosmological billiards. \emph{Phys. Rev. D} 83 (2011), 044038. \pre{1011.5797v2}.
+
+\bibitem{Billiard}
+J. M. Heinzle, C. Uggla and N. R\"ohr. The cosmological billiard attractor. \pre{gr-qc/0702141}, 2007.
+
+\bibitem{HU}
+J. M. Heinzle and C. Uggla. Mixmaster: fact and belief. \emph{Class. Quantum Grav.} 26 (2009), 075016. \pre{0901.0776}.
+
+\bibitem{HHW}
+C. G. Hewitt, J. T. Horwood and J. Wainwright. Asymptotic dynamics of the exceptional Bianchi cosmologies.
+\href{https://doi.org/10.1088/0264-9381/20/9/311}{\emph{Class. Quantum Grav.} 20 (2003), 1743--1756}. \pre{gr-qc/0211071}.
+
+\bibitem{LU}
+P. Lappicy and C. Uggla. Oscillatory spacelike singularities: the Bianchi type $\VI$ vacuum models. \pre{2410.10375v3}, 2026. Compare Conjecture~3.2 in \href{https://arxiv.org/pdf/2410.10375v1#page=18}{v1}, \href{https://arxiv.org/pdf/2410.10375v2#page=25}{v2} and \href{https://arxiv.org/pdf/2410.10375v3#page=24}{v3}.
+
+\bibitem{Prior}
+L1nD1N and OpenAI Codex (AI co-author). \emph{Mixed transitions in exceptional vacuum Bianchi $\VI$ cosmology}. Research manuscript and Lean sources, 2026.
+\href{https://github.com/L1nD1N/bianchi-vi-mixed-transitions/tree/54ac7be3f7720158db31ca5813ad722d81b4747c}{Revision 54ac7be3f772}. See the volume and finite comparison estimates, and the measure theorem in \texttt{Bianchi32/Measure.lean}.
+
+\bibitem{Series}
+C. Series. The modular surface and continued fractions. \emph{J. London Math. Soc.} (2) 31 (1985), 69--80.
+\href{https://doi.org/10.1112/jlms/s2-31.1.69}{doi:10.1112/jlms/s2-31.1.69}.
+
+\bibitem{Uggla}
+C. Uggla. Recent developments concerning generic spacelike singularities. \pre{1304.6905}, 2013. See \href{https://arxiv.org/pdf/1304.6905#page=19}{\S4.5, (37)--(39)}.
+\end{thebibliography}
+\endgroup

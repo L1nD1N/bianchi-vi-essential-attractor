@@ -1,0 +1,2 @@
+# Only for regenerating the vector figure. The Lean audit uses Python's standard library.
+reportlab==4.5.1

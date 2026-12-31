@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{19,48,69}
+\definecolor{link}{RGB}{0,86,94}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The essential past attractor of exceptional vacuum Bianchi VI(-1/9)},
+ pdfsubject={Almost-everywhere coverage of single transitions},
+ pdfauthor={L1nD1N and OpenAI Codex (AI co-author)}}
+\setlength{\emergencystretch}{2em}
+\setlength{\jot}{5pt}
+\setlength{\parskip}{1.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.15em}
+\linespread{1.025}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The essential past attractor}}
+\fancyhead[R]{\small\color{ink}Exceptional vacuum Bianchi $\VI$}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\VI}{\mathrm{VI}_{-1/9}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Aess}{\mathcal A_{\mathrm{ess}}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GL}{\mathrm{GL}_2(\Z)}
+\newcommand{\SL}{\mathrm{SL}_2(\Z)}
+\newcommand{\Gr}[2]{\langle #1,#2\rangle}
+\newcommand{\spin}{\sigma}
+\newcommand{\shear}{\Pi}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The essential past attractor of\\[4pt]exceptional vacuum Bianchi $\VI$\par}
+\vspace{10pt}
+{\large L1nD1N and OpenAI Codex (AI co-author)}\\[5pt]
+{\small Research manuscript \enspace$\cdot$\enspace 31 December 2026 \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+\begin{abstract}\small
+We determine the smallest closed invariant set containing the past limit sets of almost all expanding exceptional vacuum Bianchi $\VI$ data. For smooth four-volume it consists of the Kasner circle and all three families of single transitions, with both signs wherever present. For almost every individual orbit, its past limit set together with its image under the simultaneous reversal of $R_3$ and $N_-$ equals this set. In particular the past limit set of almost every orbit contains the entire Kasner circle. The main step is a lower bound. From a compact family of positive four-volume with uniformly constrained tails we extract a positive-measure family of limiting rays. A density-point construction with unimodular matrices sends their ordered endpoints into prescribed open sets while controlling the time direction. A finite reflection argument and an estimate during the last passage recover complete shear chords in the original differential equations. The proof uses no infinite shadowing assumption. We give a Lean formalization, including the vacuum change of variables to the equations of Hewitt, Horwood and Wainwright and an application to a question of Cao on non-isolated Kasner contact.
+\end{abstract}
+
+\input{statement}
+\input{reduction}
+\input{sampling}
+\input{steering}
+\input{folding}
+\input{passage}
+\input{applications}
+\input{sources}
+\end{document}

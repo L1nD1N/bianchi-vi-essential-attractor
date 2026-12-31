@@ -1,0 +1,55 @@
+\section{The equality problem}\label{statement}
+
+A bound on the possible past limits of a cosmological flow can leave open whether typical solutions approach an entire transition family or only a small network inside it. In the exceptional vacuum Bianchi $\VI$ model this distinction concerns a two-dimensional candidate set. Its boundary contains a circle of equilibria. At some of them two modes can grow towards the past, and observing a sequence of equilibria alone need not identify the path taken between them.
+
+Hewitt, Horwood and Wainwright (HHW) proposed an equality in a model that also allows matter \cite[Conjecture~5.1, (5.6)]{HHW}. Uggla explicitly formulated the vacuum equality as a billiard conjecture \cite[\S4.5, (39)]{Uggla}. Conjecture~3.2 of Lappicy and Uggla (LU) states equality in versions 1 and 2, and inclusion in version 3 \cite{LU}. We use a precise measure convention, analogous to the one in \cite[\S7]{HU} for type IX. The upper inclusion and the failure of its Baire-category counterpart were proved in \cite{Prior}. Our task is to prove the reverse inclusion after arbitrary null sets of data have been removed.
+
+\subsection{The normalized system}
+Write $(x,z,r,b,n,a)=(\Sigma_1,\Sigma_3,R_1,R_3,N_-,A)$ and put $\Sigma_2=-x-z$. In LU time, increasing towards the past, the compact constraint set $\X\subset\R^6$ is given by
+\begin{equation}\label{constraint}
+ Q(x,z)/3+r^2+b^2+n^2+a^2=1,\qquad xa+2bn=0,\qquad
+ Q(x,z)=x^2+xz+z^2 .
+\end{equation}
+With $\rho=n^2+a^2$, the equations on $\X$ are
+\begin{equation}\label{flow}
+\begin{aligned}
+ x'&=2\rho x-6b^2+8n^2, & z'&=2\rho z+6r^2-4n^2-3a^2,\\
+ r'&=(2\rho-x-2z)r, & b'&=(2\rho+2x+z)b-4na,\\
+ n'&=-2(1-\rho+x)n+3ba, & a'&=(-2+2\rho+z)a .
+\end{aligned}
+\end{equation}
+The residuals $G=Q+3(r^2+b^2+n^2+a^2)-3$ and $J=xa+2bn$ satisfy $G'=4\rho G-3aJ$ and $J'=(4\rho-2+z)J$. Thus the polynomial field induces a unique complete flow $\Phi_t$ on $\X$. The signs of $r$ and $a$ are preserved. In the sector
+\[
+ M=\X\cap\{a>0,\ r\ge0\},\qquad M^\circ=M\cap\{r>0\},
+\]
+the chart $\xi=(z/a,b/a,n/a,r/a)$ identifies $M$ with a closed half-space. Indeed $x/a=-2\xi_2\xi_3$ (one-based indexing) and the Gauss constraint fixes $a>0$ smoothly. Full measure refers to Lebesgue measure in this chart, equivalently any smooth strictly positive density on $M^\circ$. The boundary $r=0$ has four-volume zero.
+
+For $d\in M$ let $L(d)$ be the set of subsequential limits of $\Phi_t d$ as $t\to+\infty$. Write $F(x,z,r,b,n,a)=(x,z,r,-b,-n,a)$. It commutes with the flow and preserves chart volume. Define
+\begin{equation}\label{target}
+ \Sg=\X\cap\{r\ge0,\ a=rb=rn=bn=0\}
+     =\K\cup\Tr_r\cup\Tr_b\cup\Tr_n .
+\end{equation}
+On $\K$ all three amplitudes $r,b,n$ vanish. On $\Tr_i$ exactly amplitude $i$ is nonzero. We retain signs. Put
+\begin{equation}\label{ess}
+ \Aess=\bigcap_{G\subseteq M\ \mathrm{full}}
+                \overline{\bigcup_{d\in G} L(d)} .
+\end{equation}
+
+\begin{theorem}\label{main}
+For the flow \eqref{flow} the following statements hold.
+\begin{enumerate}
+\item For almost every $d\in M$,
+\begin{equation}\label{pair}
+             L(d)\cup F L(d)=\Sg .
+\end{equation}
+In particular $\K\cup\Tr_r\subseteq L(d)$ for these same data.
+\item Every full $G\subseteq M$ satisfies $\Sg\subseteq\bigcup_{d\in G}L(d)$.
+For some full $G$ this union is exactly $\Sg$.
+\item $\Aess=\Sg$. The set $\Sg$ is compact and invariant in both time directions. It is the least set, even among arbitrary subsets of $\X$, containing $L(d)$ for almost every $d$.
+\end{enumerate}
+\end{theorem}
+
+The equality in part 3 is in the signed space. Part 1 gives individual equality after passing to the quotient by $F$. It leaves open whether almost every individual $L(d)$ contains both representatives wherever they differ. No distribution of visit frequencies or ordering of an infinite sequence of visits is asserted.
+
+\paragraph{Related dynamics.}
+The ideal billiard description and the suppression of multiple transitions have a long history \cite{DHN,Billiard,Uggla}. The geometry of the small billiard and coding geodesics by their endpoints are established subjects \cite{DL,Series}. The extra issue here is to obtain a sufficiently large family of directions from the exact constrained flow and then recover the interior of a physical transition. An exact orbit that follows a special periodic network can behave very differently from the full-volume family. Examples of the issues specific to the exceptional model include the 18-cycle studied by Buchner \cite{Buchner}, the restriction to a stable subnetwork under a periodic-network confinement hypothesis in LU \cite[Theorem~4.1]{LU} and the cycle selection results of Cao \cite{Cao}. We use none of those results as hypotheses. Section~\ref{crosswalk} gives a consequence for a specific existence question in \cite{Cao}.

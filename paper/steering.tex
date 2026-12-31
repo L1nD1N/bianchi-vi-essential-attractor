@@ -1,0 +1,55 @@
+\section{Steering ordered endpoints}\label{steer}
+For $g=\bigl(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\bigr)\in\GL$ write
+$gp=(ap+b)/(cp+d)$ and $D_g(p)=cp+d$. These letters for matrix entries are local to the projective calculation. A nonquadratic parameter remains nonquadratic under this action and encounters no pole. The identity
+\begin{equation}\label{action}
+                 P_g(p)=D_g(p)^2 P(gp)
+\end{equation}
+shows why approximating two projective endpoints alone is insufficient. We must also ensure that the desired segment occurs \emph{after} the measured start on the unfolded ray.
+
+\begin{lemma}[Ordered endpoints with scale control]\label{aim}
+Let $q,E$ be as in Lemma~\ref{slice}. Let $r_0\in\Q$, $p_0$ be nonquadratic and $\mathcal O$ an open neighborhood of $(r_0,p_0)$ in $\R^2$. For any $\epsilon>0$ there exist $p\in E$ and $g\in\GL$ with
+\[
+           (gq,gp)\in\mathcal O,\qquad
+           \left|D_g(p)/D_g(q)\right|<\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Choose an irrational Lebesgue density point $\xi_*$ of $E$ distinct from $q$. We shall use the following moving-interval consequence of density. If $\delta_j>0$ tends to zero and $|y_j-\xi_*|\le2\delta_j$, then there are $p_j\in E$ with
+\begin{equation}\label{thick}
+                         p_j-y_j=o(\delta_j).
+\end{equation}
+Indeed, for each fixed $\varepsilon>0$, any missing interval of radius $\varepsilon\delta_j$ about $y_j$ removes a fraction at least $\varepsilon/(2+\varepsilon)$ from the centered interval of radius $(2+\varepsilon)\delta_j$. Thus $\operatorname{dist}(y_j,E)/\delta_j\to0$. Choose points within $\delta_j/(j+1)$ of this infimal distance.
+
+Use Dirichlet approximation to choose reduced fractions $a_j/c_j$ with $c_j>0$ tending to infinity and $|\xi_*-a_j/c_j|<\delta_j=c_j^{-2}$. Complete the first column to $f_j=\bigl(\begin{smallmatrix}a_j&b_j\\ c_j&d_j\end{smallmatrix}\bigr)\in\SL$ and adjust the second column so $0\le d_j<c_j$. Pass to a subsequence so $\theta_j=d_j/c_j\to\theta\in[0,1]$. For $G_j=f_j^{-1}$ and $v_j=a_j/c_j$,
+\begin{equation}\label{inverse}
+         G_j y=\frac{\delta_j}{v_j-y}-\theta_j,\qquad
+         D_{G_j}(y)=c_j(v_j-y).
+\end{equation}
+In particular $G_j q\to-\theta$. For any \emph{fixed} $t>2$, take $y_j=v_j-\delta_j/(t+\theta_j)$ in \eqref{thick}. This is allowed since $|y_j-\xi_*|<2\delta_j$. We obtain
+\[
+ \frac{v_j-p_j}{\delta_j}\longrightarrow\frac1{t+\theta},\qquad
+ G_jp_j\longrightarrow t,\qquad
+ \frac{D_{G_j}(p_j)}{D_{G_j}(q)}
+       =\frac{v_j-p_j}{v_j-q}\longrightarrow0 .
+\]
+The limit $\theta$ is independent of $t$, whereas $p_j$ can depend on $t$.
+
+Complete a reduced column for $r_0$ to $f\in\SL$ with $f\infty=r_0$. Set $w=f^{-1}p_0$ and $B_k(y)=f(y-k)$ for positive integers $k$. As $k\to\infty$, $B_k(-\theta)\to r_0$ and $B_k(w+k)=p_0$. Fix $k$ so $t=w+k>2$, both arguments avoid poles and $(B_k(-\theta),p_0)\in\mathcal O$. Using the preceding construction with this $t$, take $g_j=B_kG_j$. The ratio of denominators acquires just the factor
+\[
+                  D_{B_k}(G_jp_j)/D_{B_k}(G_jq),
+\]
+which has a finite limit. Large enough $j$ gives both desired conditions.
+\end{proof}
+
+\paragraph{The time comparison.}
+Fix $s>0$. With $p,g$ as above set
+\begin{equation}\label{times}
+ C_0=\frac{A}{h(P(q))},\qquad
+ t_0=\frac{B_0}{C_0h(P(p))},\qquad
+ t_1=s\left(\frac{D_g(q)}{D_g(p)}\right)^2 .
+\end{equation}
+The start in \eqref{real} is $C_0L_{I_2}(t_0)$. At parameter $t_1$ the transformed endpoint is
+\begin{equation}\label{end}
+ C_0 L_g(t_1)=C_0 D_g(q)^2\big(P(gq)+sP(gp)\big),\qquad U_g(p)=U(gp).
+\end{equation}
+Since $h(P(p))=(p^2+p+1)/3\ge1/4$, we have $t_0\le4B_0/C_0$. Taking $\epsilon=\sqrt{sC_0/(4B_0)}$ forces $t_1>t_0$. All scale factors in \eqref{end} are positive. The lemma gives approximation of a rational backward parameter. Its exact attainment would be impossible for our nonquadratic $q$.

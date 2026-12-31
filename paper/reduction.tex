@@ -1,0 +1,30 @@
+\section{Reducing individual coverage to closed sets}\label{reduction}
+Here and below all compactness assertions about the state refer to $\X$, including the face $a=0$. We first isolate the new lower bound from the earlier upper bound.
+\begin{proposition}[Saturation of a common tail constraint]\label{sat}
+Let $D\subset M^\circ$ be compact of positive four-volume, $N\ge0$, and $K\subset\X$ be closed with $FK=K$. Suppose
+\begin{equation}\label{trap}
+               \Phi_t d\in K \qquad(d\in D,\ t\ge N).
+\end{equation}
+Then $\Sg\subseteq K$.
+\end{proposition}
+It suffices to work on a compact positive-volume subset of $D$, which we will select to obtain uniform estimates. We may also increase $N$ to an integer. Crucially, a single $K$ and $N$ work for all the data used in taking limits.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{sat}]
+Choose a countable open basis of $\X$. For each basic set $U$ meeting $\Sg$ put
+$K_U=\X\setminus (U\cup FU)$. Exhaust $M^\circ$ by compact sets $D_j$. For each integer $N\ge0$ the set
+\[
+           D_j\cap\bigcap_{t\ge N}\Phi_t^{-1}K_U
+\]
+is compact. Positive volume would contradict Proposition~\ref{sat}, since $K_U$ omits a point of $\Sg$. Adjoin the null face $M\setminus M^\circ$ to the countable union of these null sets. For each remaining $d$, every basic $U$ meeting $\Sg$ and every $N$ admit a time $t\ge N$ with $\Phi_t d\in U\cup FU$. For a fixed $p\in\Sg$ take successively smaller neighborhoods and times tending to infinity. A subsequence uses a constant choice between the two orbits, so $p\in L(d)\cup F L(d)$. This argument first excludes a countable union of null sets. The resulting set of data works for all $p$ simultaneously.
+
+The upper bound $L(d)\subseteq\Sg$ for almost every $d$ is the measure theorem of \cite{Prior}, with the same chart and signs. Since $F\Sg=\Sg$, it supplies the other inclusion in \eqref{pair}. Points of $\K\cup\Tr_r$ are fixed by $F$, so they belong to $L(d)$ itself.
+
+For a full family $G$, choose an interior $d$ satisfying \eqref{pair} in $G\cap F^{-1}G$. Such a choice is possible since the latter set is full and the interior has positive measure. Then
+\[
+ \Sg=L(d)\cup L(Fd)\ \subseteq\ \bigcup_{e\in G} L(e).
+\]
+Choose for $G$ a full family on which the upper bound holds to obtain equality. The set in \eqref{target} is closed in $\X$, and each limit set of a complete flow on a compact space is invariant for all times. Indeed if $\Phi_{t_j}d\to p$, then $\Phi_{t_j+s}d\to\Phi_s p$ for each fixed $s\in\R$. Thus the exact union is compact and invariant. It gives \eqref{ess} with $\Aess=\Sg$, and the lower bound for arbitrary full families proves minimality.
+\end{proof}
+
+\paragraph{Strategy for Proposition~\ref{sat}.}
+We take limits across the family $D$ at increasingly late times. At a large logarithmic scale the dynamics between well-separated transitions is described by straight flights and reflections. A volume argument produces a family of limiting rays of positive measure. We steer a member of this family near a chosen incoming wall configuration. Only \emph{after} fixing the target and a finite sequence of reflections do we take the large-time limit for that member. During the final transition we recover every interior point of a chord of the Kasner ellipse. Symmetry and closedness then force $\Sg\subseteq K$.

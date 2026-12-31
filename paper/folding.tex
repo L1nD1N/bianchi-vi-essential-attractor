@@ -1,0 +1,49 @@
+\section{A finite sequence of ordinary reflections}\label{folding}
+The ideal motion in $\mathcal C$ is straight at constant velocity $P$ of height one until a wall $i$ is hit. Index the walls by $i=r,b,n$ in the order $m,u,v$. Write $Y_i$ for the corresponding coordinate. Reflection replaces $P$ by $P^+=J_iP/h(J_iP)$, where
+\begin{align*}
+ J_r(m,u,v)&=(-m,u+m,v),\\
+ J_b(m,u,v)&=(m+u,-u,v+2u),\\
+ J_n(m,u,v)&=(m,u+2v,-v).
+\end{align*}
+A simple hit at time $t>0$ has $P_i<0$, $(Y+tP)_i=0$ and all other coordinates strictly positive. A regular finite path uses regular directions, simple intermediate hits and strictly positive flight times.
+
+The action $R_g$ defined by $R_g\spin(w)=\spin(gw)$ is linear in wall coordinates because the three polynomials in \eqref{spin} form a basis of the binary quadratic forms. It respects composition. The three $J_i$ arise from the column operations
+\[
+          (n,d)\mapsto (d,n),\qquad (-n-d,d),\qquad (-n,d),
+\]
+respectively. We denote the corresponding two-by-two matrices by $j_i$. Each $J_i$ fixes its wall pointwise. We prove the required folding statement directly, including termination and the final velocity.
+
+\begin{lemma}\label{path}
+Let $q,p$ satisfy the regularity and no-tie conditions of Lemma~\ref{slice}. Let $C_0>0$, $t_0<t_1$, $g\in\GL$. If $L_{I_2}(t_0)$ and $L_g(t_1)$ are interior, there is a regular finite path
+\[
+    \big(C_0L_{I_2}(t_0),U(p)\big)\ \longrightarrow\
+    \big(C_0L_g(t_1),U_g(p)\big).
+\]
+\end{lemma}
+\begin{proof}
+A current matrix $b_*$, initially $I_2$, represents the current leg by $C_0 L_{b_*}(t)$. At a hit of wall $i$ replace $b_*$ by $j_i b_*$. The position agrees there and the new normal component is positive. Along a leg from $t$ to $t'$ the elapsed ideal time is
+$C_0(t'-t)h(P_{b_*}(p))$. The positive heights in \eqref{spin} give the required normalization of all reflected directions.
+
+Put $M_*=b_*g^{-1}$ and $Y_1=L_g(t_1)\in\mathcal C$. The current terminal position before scaling is $R_{M_*}Y_1$. Each row $(A_1,A_2,A_3)$ of $R_{M_*}$ is integral. Indeed its spin polynomial is
+\[
+ A_1 n^2+2(A_2-A_3)nd+(A_2-A_1)d^2,
+\]
+with integral square coefficients and even mixed coefficient. Its discriminant is four by unimodularity. Consequently
+\begin{equation}\label{root}
+                A_1^2-A_1 A_2+(A_2-A_3)^2=1 .
+\end{equation}
+All coefficients of the row have a common weak sign. For $A_2>0$ a negative $A_1$ would give $A_1(A_1-A_2)\ge2$. A negative $A_3$ would bound the left side below by $(A_2+1)^2-A_2^2/4>1$. Negate for $A_2<0$ and use $A_1^2+A_3^2=1$ for $A_2=0$. The row is nonzero, so its value at $Y_1$ has the strict sign of its row sum.
+
+If any terminal coordinate is negative, every such coordinate has a zero strictly between the current departure and $t_1$. At departure, a zero coordinate always has positive slope. Choose the first crossing of a separating wall. Affinity and the exclusion of ties make all other coordinates strictly positive there. Reflect and repeat. To see termination, let $u_*,v_*$ be the rows of $M_*$ and put $B(i,j)=3i^2-ij+2j^2$. Direct expansion gives the nonnegative integer
+\[
+ \mathfrak m(M_*)=(4,10,9)R_{M_*}(1,1,1)^{\mathsf T}
+              =3B(u_*)+5B(v_*)+B(u_*+v_*) .
+\]
+Under left multiplication by $j_i$, this changes by twice the sum of row $i$ of $R_{M_*}$, strictly negative at the chosen wall. Hence there are only finitely many reflections.
+
+At termination all entries of $R_{M_*}$ are nonnegative by \eqref{root}. Its second column therefore gives
+\[
+ \lVert u_*\rVert^2\ge\lVert v_*\rVert^2,\qquad -\lVert v_*\rVert^2/2\le u_*\cdot v_*\le0 .
+\]
+The determinant identity gives $1=\lVert u_*\rVert^2\lVert v_*\rVert^2-(u_*\cdot v_*)^2\ge3\lVert v_*\rVert^4/4$. Thus $v_*$ has squared length one, the integral dot product is zero and $u_*$ also has length one. A swap of coordinates would negate the first wall coordinate, and opposite signs on a diagonal would negate the third. Hence $M_*=\pm I_2$. This identifies both the endpoint and its direction. The remaining straight leg to $t_1$ has strictly positive length and ends in the interior.
+\end{proof}

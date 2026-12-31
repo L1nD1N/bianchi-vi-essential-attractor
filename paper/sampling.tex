@@ -1,0 +1,135 @@
+\section{Positive volume of limiting rays}\label{sampling}
+\subsection{Coordinates and the occupation estimate}
+On $M^\circ$ introduce
+\[
+ m=-\log r,\quad \ell=-\log a,\quad y=\operatorname{arsinh}(b/a),\quad
+ v=\log\cosh y,\quad u=\ell-v,\quad W=(m,u,v).
+\]
+Thus $b^2+a^2=e^{-2u}$ and $a=e^{-u-v}$. Write
+$c=n\cosh y$, $Z_*=(z+x/2)/\sqrt3$, and $\phi=\arg(Z_*+\mathrm i c)$, using the principal argument in $(-\pi,\pi]$ and setting $\phi=0$ at zero radius. From \eqref{constraint},
+\begin{equation}\label{logpolar}
+ x=-2c\tanh y,\qquad z=\sqrt3 Z_*+c\tanh y,\qquad
+ Z_*^2+c^2+e^{-2m}+e^{-2u}=1 .
+\end{equation}
+Set $\alpha=\phi$ for $y>0$ and $\alpha=-\phi$ otherwise. We use both signs throughout.
+
+We record the exact input from the earlier occupation argument \cite{Prior}. Define
+\begin{align*}
+ \dd\mu&=\frac{a^2}{\xi_4}\,\dd^4\xi,\qquad
+ H_0=m+2\ell,\qquad S_t(d)=\int_0^t2\rho(\Phi_s d)\,\dd s,\\
+ I&=\frac{2-z}{6}m+\frac12\ell+\frac{1+x}{6}u .
+\end{align*}
+The subscript on $H_0$ distinguishes this function from a different linear height used below. On a compact positive-volume subset of $M^\circ$ we can restrict to a compact positive-volume subset $D_0$ and find $C\ge1$ such that, for every $d\in D_0$ and $t\ge0$,
+\begin{equation}\label{window}
+ H_0(d)\le C,\qquad t\le C+H_0(\Phi_t d),\qquad
+ 1+I(\Phi_t d)\le C e^{S_t(d)} .
+\end{equation}
+Indeed, the clock and support estimates of \cite{Prior} give the two time-dependent bounds with finite constants almost everywhere. They apply on any such compact source since $\mu$ has positive continuous density there. For each integer bound the simultaneous inequalities define a closed subset. Their countable union has full measure in the source, so one such subset has positive measure. This refinement works when $D$ has empty interior.
+
+\begin{lemma}[Occupation input from {\cite{Prior}}]\label{pick}
+For $D_0,C$ as above there is $B>0$ with the following property.
+Let $0<\eta\le1$, $T\ge2C$, $\eta^5T\ge1$. Given any open $U\subset\R^4$ of volume at most
+\[
+                         \delta=\eta^5/(4\sqrt3\, C^2),
+\]
+one can find $t\in[T,11T/10]$ such that, apart from a subset of $D_0$ of $\mu$-measure at most $B\eta$, the state at time $t$ satisfies
+\[
+ H_0\le 8T,\qquad \min(m,u,v)\ge\eta^5T,\qquad
+               (W/T,\alpha)\notin U .
+\]
+\end{lemma}
+
+The stated form drops one additional lower bound from \texttt{Bianchi32.Occ.pick\_time}. We recall why the volume budget is independent of $T$. Direct polar integration gives $\dd\mu=\sqrt3\,\dd m\,\dd u\,\dd y\,\dd\phi$ up to a null set. The $\mu$-Jacobian is $e^{2S_t}$ and $(H_0\circ\Phi_t+3S_t)'=4+x$. The translates of $D_0$ at times $T+3Cj$ with $0\le j<\lceil T/(30C)\rceil$ are disjoint by \eqref{window}. Indeed any return to $D_0$ takes at most $2C$, and on the grid $T/2\le H_0\le 8T$.
+
+Here are the relevant estimates from \texttt{OccSublevel.lean} of \cite{Prior}. For $1+I\le R$ with $R\ge1$ we have $\ell\le3R$ and $|y|\le4R$, using $x\ge-2$ and $0\le u\le\ell$. When $R\le T/24$ we get $m\ge T/4$ and $2-z\le24R/T$. By \eqref{logpolar}, $2-z$ bounds a positive constant times $(|\phi|-\pi/6)^2$ from below. Indeed $z$ is at most $2\max(0,\cos(|\phi|-\pi/6))$. Thus the available angular length is $O(\sqrt{R/T})$, which also holds for $R>T/24$. The image volume is $O(TR^2\sqrt{R/T})$. On each shell $R/4<1+I\le R$ the inverse Jacobian is at most $16C^2/R^2$. Summing down by factors of four from $R=\eta^2 T$ bounds the grid sum of discarded initial measures by $O_C(T\eta)$.
+
+On the remainder the Jacobian is at least $(\eta^2T/C)^2$. Each thin layer of width $\eta^5 T$ in the three logarithms has image volume $O(T^2\eta^5T)$, using $|y|\le v+1$. The sum of its costs in initial measure is again $O_C(T\eta)$. On $v\ge1$ the two sign charts have $|\dd v/\dd y|\ge1/2$. Consequently the extra cost of excluding $U$ is at most
+\[
+                 4\sqrt3\,T^3|U|(C/(\eta^2T))^2\le T\eta .
+\]
+Averaging gives the stated bound. The bound for $B$ depends only on the chosen source and $C$. The observation time can depend on both $U$ and $T$. In particular the fourth dimension is not inferred from a distribution restricted to one time slice.
+
+\subsection{The space of limiting rays}
+For a triple $Y=(m,u,v)$ use the linear coordinates
+\begin{equation}\label{linear}
+ h(Y)=\frac{m+2u}3+\frac v2,\quad
+ X(Y)=-\frac{m+2u}3,\quad Z(Y)=\frac{2m+u}3 .
+\end{equation}
+Let $\shear Y=(X(Y),Z(Y))$ and use the bilinear form with square $\Gr YY=h(Y)^2-Q(\shear Y)/3$. This is a Lorentz form. The inverse of $(h,X,Z)$ is $(X+2Z,-2X-Z,2h+2X)$. Write
+\[
+ V(x,z)=(x+2z,-2x-z,2+2x),\qquad
+ w(\alpha)=V(-2\sin\alpha,\sqrt3\cos\alpha+\sin\alpha).
+\]
+Thus $h(V)=1$ and the $w(\alpha)$ run through all future null vectors of height one. Write $\mathcal C=(0,\infty)^3$. Every $Y\in\mathcal C$ is future timelike since
+\[
+ \Gr YY=\frac{mu+u^2+v(m+2u)}3+\frac{v^2}4 .
+\]
+
+An interior pair $(Y,P)$, with $Y\in\mathcal C$ and $P$ future null of height one, is \emph{realized from $D_0$} if there exist $d_j\in D_0$, times $t_j\to+\infty$ and scales $T_j\to+\infty$ such that at $\Phi_{t_j}d_j$
+\[
+                  W/T_j\longrightarrow Y,\qquad
+                  (x,z)\longrightarrow\shear P .
+\]
+The two limits are simultaneous. The data $d_j$ need not coincide.
+For $c_0=(\alpha,\beta,\lambda,H)$ let
+\[
+ Y(c_0)=\lambda w(\beta)+(H-\lambda)w(\alpha),\qquad
+ f(c_0)=(Y(c_0),\alpha).
+\]
+We call $c_0$ an interior center if $0<\lambda<H$ and $Y(c_0)\in\mathcal C$. The second angle describes the line through the measured position. It need not describe the orbit at any earlier time.
+
+\begin{lemma}\label{centers}
+For any countable exceptional set of backward angles, there is a compact set of interior centers of positive four-dimensional volume with $\beta$ outside that set such that $(Y(c_0),w(\alpha))$ is realized from $D_0$ for every center in the set.
+\end{lemma}
+\begin{proof}
+Fix $\eta$ so small that $B\eta<\mu(D_0)$ and retain the resulting $\delta$ from Lemma~\ref{pick}. Every observation meeting the first two bounds of the lemma has $Y=W/T\in[\eta^5,8]^3$. For $P=w(\alpha)$ put
+\[
+ t_*=\frac{\Gr YY}{2\Gr YP},\qquad H=h(Y),\qquad \lambda=H-t_* .
+\]
+Writing the spatial part in orthonormal coordinates for $Q/3$ gives $0<t_*<H$ by Cauchy--Schwarz. Indeed if the spatial length is $s<H$, then $t_*\le(H+s)/2$. The vector $Y-t_*P$ is future null of height $\lambda$, hence is $\lambda w(\beta)$ for some $\beta\in[-\pi,\pi]$. All such centers lie in the compact box $[-\pi,\pi]^2\times[0,16]^2$.
+
+Within the box the set of centers with exceptional $\beta$ has measure zero, and so does its image under the smooth map $f$. Choose an open set $U$ covering that image with $|U|<\delta/2$. Let $C_*$ be the compact set of centers in the box satisfying $0\le\lambda\le H$, $Y(c_0)\in[\eta^5,8]^3$ and $f(c_0)\notin U$. Timelikeness forces the inequalities on $\lambda$ to be strict.
+
+Let $E_j$ consist of centers in $C_*$ arising exactly as $(W(\Phi_t d)/T,\alpha(\Phi_t d))=f(c_0)$ from some $d\in D_0$ with $T,t\ge j$ and $v,m,u\ge1$ at the observation time. The sets decrease with $j$. For any open $U'$ of volume less than $\delta/2$, Lemma~\ref{pick} applied to $U\cup U'$ at sufficiently large scale yields a center in $E_j$ whose image avoids $U'$. Now set
+\[
+                         E_\infty=\bigcap_{j\ge1}\overline{E_j}.
+\]
+If $E_\infty$ had volume zero then $f(E_\infty)$ would be null. Choose an open $U'$ of volume less than $\delta/2$ covering this image \emph{at this stage}. A sequence of the avoiding centers just obtained has a convergent subsequence in $C_*$. Its limit belongs to $E_\infty$, yet its image lies outside $U'$, a contradiction.
+
+For any $c_0\in E_\infty$, choose centers in $E_j$ converging to $c_0$ and use the corresponding observations. All three logarithms tend to infinity. In \eqref{logpolar} the polar radius tends to one and $|\tanh y|\to1$. With the signed angle $\alpha$ this gives $(x,z)\to\shear w(\alpha)$, as required.
+\end{proof}
+
+\subsection{Fixing the line parameters}
+Use the quadratic parametrization
+\begin{equation}\label{spin}
+ \spin(n,d)=(n^2-d^2,d^2+2nd,-2nd), \qquad
+ h(\spin(n,d))=(n^2+nd+d^2)/3 .
+\end{equation}
+For $g\in\GL$ set
+\[
+ P_g(p)=\spin\big(g(p,1)^{\mathsf T}\big),\qquad
+ U_g(p)=P_g(p)/h(P_g(p)),\qquad
+ L_g(t)=P_g(q)+tP_g(p).
+\]
+Here and below the argument of $\spin$ may be a column. Write $I_2$ for the identity and abbreviate $P_{I_2},U_{I_2}$ to $P,U$. Then $U(p)=w(\alpha_j(p))$ with
+\[
+ \alpha_j(p)=\pi/6+\pi-2\arctan((2p+1)/\sqrt3)+2\pi j,\qquad j\in\Z .
+\]
+This covers all angles except $\pi/6+2\pi\Z$. Call a real parameter \emph{nonquadratic} if it is not a root of any nonzero integral polynomial of degree at most two.
+
+\begin{lemma}\label{slice}
+There are a nonquadratic $q$, constants $A,B_0>0$ and a positive-measure set $E\subset\R$ of nonquadratic $p$ such that
+\begin{equation}\label{real}
+                  (A U(q)+B_0 U(p),\,U(p))
+\end{equation}
+is realized for every $p\in E$. We can require that for every $g\in\GL$ the line $L_g(t)$ has no simultaneous zeros of two different coordinates at any real $t$.
+\end{lemma}
+\begin{proof}
+Exclude the poles and all backward angles with quadratic or rational parameters in Lemma~\ref{centers}. By Fubini, some fixed $(\beta,\lambda,H)$ leaves a positive-measure set of $\alpha$. Take $A=\lambda$, $B_0=H-\lambda$, and choose $q$ representing $\beta$. A preimage of the forward angle set under at least one of the $\alpha_j$ has positive measure because each smooth lift sends null sets to null sets.
+
+Discard parameters of degree at most two and $q$ itself. Fix $g$ and put $(n,d)^{\mathsf T}=g(q,1)^{\mathsf T}$ and $(u_*,v_*)^{\mathsf T}=g(p,1)^{\mathsf T}$. A double zero forces a two-row minor of the two spin vectors to vanish. Factoring out the nonzero $nv_*-du_*$ leaves, up to nonzero factors, one of
+\[
+ (2n+d)u_*+(n+2d)v_*,\qquad nu_*+dv_*,\qquad dv_* .
+\]
+The last cannot vanish. Each of the other expressions is affine in $p$ and strictly positive at $p=q$. At most two further points per matrix are removed. Countability proves the claim. Additionally every $U_g(p)$ is regular, meaning that all three coordinates and $X(U_g(p))$ are nonzero. A zero would give a nontrivial integral quadratic equation by \eqref{spin} and invertibility.
+\end{proof}

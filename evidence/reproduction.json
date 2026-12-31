@@ -1,0 +1,98 @@
+{
+  "method": "Two fresh project builds on the same host. The second started from an extracted archive of the formal inputs. Both used the same pinned dependency cache. Regenerated the public roots and reran all checks in the second directory.",
+  "builds": [
+    {
+      "start_utc": "2026-12-31T16:03:06.557841+00:00",
+      "threads": 4,
+      "project_build_initially_absent": true,
+      "command": "lake --no-ansi build Bianchi51",
+      "exit": 0,
+      "end_utc": "2026-12-31T16:11:04.446038+00:00",
+      "wall_seconds": 477.888
+    },
+    {
+      "start_utc": "2026-12-31T16:20:04.154780+00:00",
+      "threads": 4,
+      "project_build_initially_absent": true,
+      "command": "lake --no-ansi build Bianchi51",
+      "exit": 0,
+      "end_utc": "2026-12-31T16:27:57.010643+00:00",
+      "wall_seconds": 472.856
+    }
+  ],
+  "identical_inputs": 253,
+  "identical_named_roots": 169,
+  "identical_dependency_revisions": 9,
+  "scripts_compared": [
+    "build",
+    "verify",
+    "roots",
+    "paths",
+    "modules"
+  ],
+  "second_audit": {
+    "dependency_pins_verified": true,
+    "version": {
+      "exit": 0,
+      "seconds": 0.078,
+      "sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407"
+    },
+    "contract": {
+      "exit": 0,
+      "seconds": 5.125,
+      "sha256": "34891d35d95a80d1a456d232d74e3cecbb5694c262ac1810984efa41332a537b"
+    },
+    "axioms": {
+      "exit": 0,
+      "seconds": 4.719,
+      "sha256": "4ae0c88e46ff7faea130e290d5720e9cc8daa03e1b5ccd1bc03efb632defc02a"
+    },
+    "replay": {
+      "exit": 0,
+      "seconds": 63.671,
+      "sha256": "1e1dc2f4affba396df5e09a96c4d697ea519489c921bfbf9e7296aac911970aa"
+    },
+    "export": {
+      "bytes": 402775985,
+      "sha256": "0d6554acba5bcdff7b4beaa8d3e45744dff5eea6d5c555f907f66ec39e6902a0",
+      "entry_points": 12,
+      "theorem_records_verified": 169
+    },
+    "nanoda": {
+      "exit": 0,
+      "seconds": 42.547,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "replayed_and_matched_per_run": 52181,
+  "record_byte_equality": {
+    "version.log": true,
+    "contract.log": true,
+    "axioms.log": true,
+    "replay.log": true,
+    "nanoda.log": true,
+    "pins.json": true,
+    "modules.dot": true,
+    "direct-uses.tsv": true,
+    "proof-paths.tsv": true,
+    "reachability.json": true
+  },
+  "export_byte_equality_by_sha256": true,
+  "paper_reproduction": {
+    "method": "Separate regeneration from the distributed TeX and figure source. Page images compared with PyMuPDF at 125 dpi. PDF engine output may differ in metadata.",
+    "results": {
+      "chords": {
+        "pages": 1,
+        "fonts_embedded": 2,
+        "different_rendered_pages": [],
+        "bytes_equal": true
+      },
+      "paper": {
+        "pages": 14,
+        "fonts_embedded": 28,
+        "different_rendered_pages": [],
+        "bytes_equal": false
+      }
+    }
+  }
+}
